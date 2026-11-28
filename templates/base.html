@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Tajer Shield{% endblock %}</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#14171f;--muted:#6b7280;--brand:#4f46e5;--green:#16a34a;--orange:#ea8a0c;--red:#dc2626;--line:#e5e7eb}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:var(--card);border-bottom:1px solid var(--line)}
+nav .logo{font-weight:800;color:var(--brand);text-decoration:none;font-size:18px}
+nav a{color:var(--ink);text-decoration:none;margin-left:14px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
+h1{font-size:26px;margin:8px 0 6px} h2{font-size:18px;margin:0 0 12px}
+p.muted,.muted{color:var(--muted);font-size:14px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+input,textarea,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:#fff}
+button,.btn{display:inline-block;background:var(--brand);color:#fff;border:0;border-radius:10px;padding:12px 18px;font-size:16px;font-weight:600;cursor:pointer;text-decoration:none;text-align:center}
+button.full,.btn.full{width:100%;margin-top:16px}
+.btn.ghost{background:#eef0ff;color:var(--brand)}
+.btn.small,button.small{padding:7px 12px;font-size:13px}
+.flash{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;padding:12px;border-radius:10px;margin-bottom:14px;font-size:14px}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;color:#fff}
+.badge.green{background:var(--green)} .badge.orange{background:var(--orange)} .badge.red{background:var(--red)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{border-radius:14px;padding:16px;text-align:center;color:#fff}
+.stat .n{font-size:32px;font-weight:800;line-height:1}.stat .l{font-size:12px;margin-top:4px;opacity:.95}
+.stat.green{background:var(--green)}.stat.orange{background:var(--orange)}.stat.red{background:var(--red)}
+.order{border-top:1px solid var(--line);padding:14px 0}
+.order:first-child{border-top:0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.reason{font-size:13px;color:var(--muted);margin-top:4px}
+.linkbox{background:#f3f4f6;border-radius:10px;padding:12px;font-size:14px;word-break:break-all;margin:8px 0}
+.actions form{display:inline}
+</style></head><body>
+<nav><a class="logo" href="/">&#128737; Tajer Shield</a>
+<div>{% if seller %}<a href="{{ url_for('dashboard') }}">Dashboard</a>{% if is_admin_user %}<a href="{{ url_for('admin') }}">Admin</a>{% endif %}<a href="{{ url_for('logout') }}">Log out</a>{% endif %}</div></nav>
+<div class="wrap">
+{% with msgs = get_flashed_messages() %}{% for m in msgs %}<div class="flash">{{ m }}</div>{% endfor %}{% endwith %}
+{% block body %}{% endblock %}
+</div></body></html>

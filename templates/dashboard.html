@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>{{ seller.shop_name }}</h1>
+<div class="card">
+<h2>Your order link</h2>
+<p class="muted">Put this in your Instagram bio or send it to customers.</p>
+<div class="linkbox" id="lnk">{{ link }}</div>
+<button class="small" onclick="navigator.clipboard.writeText(document.getElementById('lnk').innerText);this.innerText='Copied!'">Copy link</button>
+<a class="btn ghost small" href="{{ link }}" target="_blank">Preview</a>
+</div>
+
+<div class="stats">
+<div class="stat green"><div class="n">{{ counts.get('green',0) }}</div><div class="l">PASSED</div></div>
+<div class="stat orange"><div class="n">{{ counts.get('orange',0) }}</div><div class="l">WARNED</div></div>
+<div class="stat red"><div class="n">{{ counts.get('red',0) }}</div><div class="l">BLOCKED</div></div>
+</div>
+<p class="muted" style="text-align:center;margin:10px 0 16px">Blocked orders are fake-order losses you avoided.</p>
+
+<div class="card">
+<h2>Your orders</h2>
+{% if not orders %}<p class="muted">No orders yet. Share your link or open the preview to place a test order.</p>{% endif %}
+{% for o in orders %}
+<div class="order">
+<div class="row">
+<div><b>{{ o.customer_name }}</b> &middot; {{ o.phone }}<br><span class="muted">{{ o.item }} &middot; {{ o.city }}</span></div>
+<div><span class="badge {{ o.risk }}">{{ {'green':'PASSED','orange':'WARNING','red':'BLOCKED'}[o.risk] }}</span>
+{% if o.outcome != 'pending' %}<br><span class="muted">{{ o.outcome }}</span>{% endif %}</div>
+</div>
+<div class="reason">{{ o.reason }}</div>
+{% if o.risk == 'red' %}
+<div class="actions" style="margin-top:8px">
+<a class="btn ghost small" href="{{ url_for('contact_blocked', oid=o.id) }}" target="_blank">Contact anyway (not recommended)</a></div>
+{% endif %}
+</div>
+{% endfor %}
+</div>
+
+<div class="card">
+<h2>Demo tools</h2>
+<p class="muted">Pre-load a fake number with 10 failed orders in a row (0600000000), then order with it to see a red block.</p>
+<form method="post" action="{{ url_for('seed_bad') }}"><button class="small">Create a bad demo number</button></form>
+</div>
+{% endblock %}

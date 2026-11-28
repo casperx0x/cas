@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="card" style="text-align:center;padding:36px 20px">
+<h1>Stop shipping to fake orders</h1>
+<p class="muted">Tajer Shield checks every cash-on-delivery order before it reaches you. Real customers pass, risky ones get a warning, repeat fakes are blocked.</p>
+<a class="btn full" href="{{ url_for('signup') }}">Create your seller account</a>
+<p class="muted" style="margin-top:14px">Already have one? <a href="{{ url_for('login') }}">Log in</a></p>
+</div>
+<div class="card"><h2>How it works</h2>
+<p><b>1.</b> You get a personal order link to put in your Instagram bio.</p>
+<p><b>2.</b> Customers fill the form. We check the number instantly.</p>
+<p><b>3.</b> Green goes to your WhatsApp. Orange comes with a warning. Red is blocked, and you see why.</p>
+<p class="muted">We only keep delivery outcomes per phone number, never what people buy.</p></div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="card"><h1>Create your seller account</h1>
+<form method="post">
+<label>Shop name</label><input name="shop_name" required placeholder="e.g. AirPods Casa">
+<label>Email</label><input name="email" type="email" required>
+<label>Password</label><input name="password" type="password" required minlength="6">
+<label>Your WhatsApp number (orders arrive here)</label><input name="whatsapp" required placeholder="0612345678" inputmode="tel">
+<label>What do you sell?</label><input name="product" placeholder="AirPods Pro 2">
+<label>Price (optional)</label><input name="price" placeholder="250 MAD">
+<button class="full">Create account</button></form>
+<p class="muted" style="margin-top:12px">Already registered? <a href="{{ url_for('login') }}">Log in</a></p></div>
+{% endblock %}

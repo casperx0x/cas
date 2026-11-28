@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order received</title>
+<style>
+body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#f6f7fb;color:#14171f}
+.wrap{max-width:480px;margin:0 auto;padding:40px 16px}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:28px;text-align:center}
+h1{font-size:22px}.muted{color:#6b7280;font-size:15px}
+.btn{display:block;margin-top:20px;background:#25d366;color:#fff;text-decoration:none;border-radius:12px;padding:15px;font-weight:700;font-size:17px}
+.icon{font-size:48px}
+</style></head><body><div class="wrap"><div class="card">
+{% if status == "sent" %}
+<div class="icon">&#9989;</div><h1>Order ready!</h1>
+<p class="muted">Tap below to send your order to {{ seller.shop_name }} on WhatsApp so they can confirm it with you.</p>
+<a class="btn" href="{{ wa_link }}">Send on WhatsApp</a>
+{% else %}
+<div class="icon">&#9888;&#65039;</div><h1>We couldn't process this order</h1>
+<p class="muted">Something prevented your order from going through automatically. If this is a mistake, please contact {{ seller.shop_name }} directly.</p>
+{% endif %}
+</div></div></body></html>

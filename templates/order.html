@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order - {{ seller.shop_name }}</title>
+<style>
+body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#f6f7fb;color:#14171f}
+.wrap{max-width:480px;margin:0 auto;padding:20px 16px 50px}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:22px}
+h1{font-size:22px;margin:0 0 4px}.muted{color:#6b7280;font-size:14px}
+.price{display:inline-block;background:#eef0ff;color:#4f46e5;font-weight:700;padding:4px 12px;border-radius:999px;margin-top:8px}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 4px}
+input,textarea{width:100%;padding:13px;border:1px solid #e5e7eb;border-radius:10px;font-size:16px;font-family:inherit}
+button{width:100%;margin-top:20px;background:#16a34a;color:#fff;border:0;border-radius:12px;padding:15px;font-size:17px;font-weight:700;cursor:pointer}
+.flash{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;padding:12px;border-radius:10px;margin-bottom:14px;font-size:14px}
+.foot{text-align:center;margin-top:16px;font-size:12px;color:#9ca3af}
+</style></head><body><div class="wrap"><div class="card">
+{% with msgs = get_flashed_messages() %}{% for m in msgs %}<div class="flash">{{ m }}</div>{% endfor %}{% endwith %}
+<h1>{{ seller.shop_name }}</h1>
+<div class="muted">Fill in your details and the seller will contact you to arrange delivery. Pay cash on delivery.</div>
+{% if seller.price %}<div class="price">{{ seller.price }}</div>{% endif %}
+<form method="post">
+<label>Product</label><input name="item" value="{{ seller.product }}">
+<label>Full name</label><input name="name" required>
+<label>Phone number</label><input name="phone" required inputmode="tel" placeholder="0612345678">
+<label>City</label><input name="city" required>
+<label>Full address</label><textarea name="address" rows="3" required placeholder="Street, neighbourhood, a landmark nearby"></textarea>
+<button>Place my order</button></form></div>
+<div class="foot">Orders protected by Tajer Shield</div></div></body></html>

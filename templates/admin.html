@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Owner dashboard</h1>
+<p class="muted">Everything across all sellers.</p>
+<div class="stats">
+<div class="stat green"><div class="n">{{ totals.get('green',0) }}</div><div class="l">PASSED</div></div>
+<div class="stat orange"><div class="n">{{ totals.get('orange',0) }}</div><div class="l">WARNED</div></div>
+<div class="stat red"><div class="n">{{ totals.get('red',0) }}</div><div class="l">BLOCKED</div></div>
+</div>
+<div class="card" style="margin-top:16px">
+<div class="row"><div><b>{{ n_sellers }}</b><br><span class="muted">sellers</span></div>
+<div><b>{{ n_orders }}</b><br><span class="muted">orders checked</span></div>
+<div><b>{{ rate }}%</b><br><span class="muted">block rate</span></div>
+<div><b>{{ n_numbers }}</b><br><span class="muted">numbers with history</span></div></div>
+</div>
+
+<div class="card"><h2>Sellers</h2>
+{% if not sellers %}<p class="muted">No sellers yet.</p>{% endif %}
+{% for s in sellers %}
+<div class="order"><div class="row">
+<div><b>{{ s.shop_name }}</b><br><span class="muted">{{ s.email }}</span></div>
+<div class="muted" style="text-align:right">{{ s.total }} orders<br>{{ s.passed or 0 }} passed &middot; {{ s.warned or 0 }} warned &middot; {{ s.blocked or 0 }} blocked</div>
+</div></div>
+{% endfor %}</div>
+
+<div class="card"><h2>Latest orders</h2>
+{% for o in recent %}
+<div class="order"><div class="row">
+<div><b>{{ o.customer_name }}</b> &middot; {{ o.phone }}<br><span class="muted">{{ o.shop_name }} &middot; {{ o.item }}</span></div>
+<span class="badge {{ o.risk }}">{{ {'green':'PASSED','orange':'WARNING','red':'BLOCKED'}[o.risk] }}</span>
+</div><div class="reason">{{ o.reason }}</div></div>
+{% endfor %}</div>
+{% endblock %}
